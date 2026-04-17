@@ -71,7 +71,15 @@ const router = createBrowserRouter([
         ],
       },
       {
-
-    ]
-  }
+        path:'/Pages_to_Read',
+        element: <Pages_to_Read></Pages_to_Read>,
+        loader: async () => {
+          return axios.get("/Books.json").then((data) => {
+            return data.data;
+          });
+        },
+      },
+    ],
+  },
 ]);
+
