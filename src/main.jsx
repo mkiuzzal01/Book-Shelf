@@ -46,6 +46,31 @@ const router = createBrowserRouter([
           });
         },
       },
+      {
+        path:'/Listed_Books',
+        element: <Listed_Books></Listed_Books>,
+        children: [
+          {
+            index: true,
+            element: <Read_Books></Read_Books>,
+            loader: async () => {
+              return axios.get("/Books.json").then((data) => {
+                return data.data;
+              })
+            },
+          },
+          {
+            path:'Wish_list',
+            element: <Wishlist_Books></Wishlist_Books>,
+            loader: async () => {
+              return axios.get("/Books.json").then((data) => {
+                return data.data;
+              });
+            },
+          },
+        ],
+      },
+      {
 
     ]
   }
